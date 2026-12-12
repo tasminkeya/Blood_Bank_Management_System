@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>User management</h1>
+<section class="card"><h2>Add user</h2><form method="post" class="form-grid">
+<label>Name<input name="name" required></label><label>Username<input name="username" required></label>
+<label>Password<input type="password" name="password" minlength="4" required></label>
+<label>Role<select name="role"><option>staff</option><option>admin</option><option>donor</option><option>recipient</option></select></label>
+<button class="btn">Add user</button></form></section>
+<section class="card"><h2>All users</h2><div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ 'Active' if u.active else 'Inactive' }}</td><td>
+<form method="post" action="{{ url_for('toggle_user', user_id=u.id) }}"><button class="btn small {% if u.active %}danger{% endif %}">{{ 'Deactivate' if u.active else 'Activate' }}</button></form>
+</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+{% if session.get('role') in ['admin','staff'] %}
+<div class="stats">
+  <div class="stat">Total units<strong>{{ total }}</strong></div>
+  <div class="stat">Donors<strong>{{ donor_count }}</strong></div>
+  <div class="stat">Pending requests<strong>{{ pending }}</strong></div>
+  <div class="stat">Issued<strong>{{ issued }}</strong></div>
+</div>
+{% endif %}
+<section class="card">
+  <h2>Available blood by group</h2>
+  <p class="muted">Amber indicates fewer than 5 units.</p>
+  <div class="blood-grid">
+  {% for item in inventory %}
+    <div class="blood-unit {% if item.units < 5 %}low{% endif %}">
+      <span>{{ item.blood_group }}</span><strong>{{ item.units }}</strong><small>units</small>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

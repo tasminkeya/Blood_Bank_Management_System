@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}Donations | BBMS{% endblock %}
+
+{% block content %}
+
+<h1>Donations</h1>
+<p class="muted">Record and manage blood donations.</p>
+
+<section class="card">
+    <h2>Record Donation</h2>
+
+    {% if donors %}
+    <form method="post" class="form-grid">
+
+        <label>
+            Donor
+            <select name="donor_id" id="donorSelect" required>
+                <option value="">Select Donor</option>
+                {% for d in donors %}
+                <option value="{{ d.id }}" data-group="{{ d.blood_group }}">
+                    {{ d.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Blood Group
+            <input type="text" id="bloodGroup" readonly placeholder="Select donor first">
+        </label>
+
+        <label>
+            Donation Date
+            <input type="date" name="donation_date"
+                   value="{{ today }}" required>
+        </label>
+
+        <label>
+            Units
+            <input type="number" name="units" min="1" value="1" required>
+        </label>
+
+        <button type="submit" class="btn">
+            Record Donation
+        </button>
+
+    </form>
+
+    {% else %}
+    <p class="muted">Register a donor before recording a donation.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Donation History</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Donor</th>
+                    <th>Blood Group</th>
+                    <th>Date</th>
+                    <th>Units</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in donations %}
+                <tr>
+                    <td>{{ d.donor }}</td>
+                    <td>{{ d.blood_group }}</td>
+                    <td>{{ d.donation_date }}</td>
+                    <td>{{ d.units }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No donations recorded.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+const donorSelect = document.getElementById("donorSelect");
+const bloodGroup = document.getElementById("bloodGroup");
+
+if (donorSelect) {
+    donorSelect.addEventListener("change", function () {
+        const selected = this.options[this.selectedIndex];
+        bloodGroup.value = selected.dataset.group || "";
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card"><h1>Database error</h1><p>The application could not complete the database operation.</p><pre>{{ message }}</pre><p>Check the MySQL service and settings in config.py.</p></section>
+{% endblock %}

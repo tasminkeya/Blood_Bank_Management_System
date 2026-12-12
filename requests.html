@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Blood requests</h1>
+<section class="card"><h2>Submit request</h2>
+<form method="post" class="form-grid">
+  {% if staff %}<label>Requester name<input name="requester_name" required></label>
+  {% else %}<label>Requester name<input name="requester_name" value="{{ session.get('name') }}" readonly></label>{% endif %}
+  <label>Blood group<select name="blood_group">{% for g in groups %}<option>{{ g }}</option>{% endfor %}</select></label>
+  <label>Units<input type="number" name="units" min="1" value="1" required></label>
+  <button class="btn">Submit request</button>
+</form></section>
+<section class="card"><h2>Request list</h2><div class="table-wrap"><table>
+<thead><tr><th>Requester</th><th>Group</th><th>Units</th><th>Date</th><th>Status</th>{% if staff %}<th>Action</th>{% endif %}</tr></thead>
+<tbody>{% for r in requests %}
+<tr><td>{{ r.requester_name }}</td><td>{{ r.blood_group }}</td><td>{{ r.units }}</td><td>{{ r.request_date }}</td><td><span class="pill {{ r.status }}">{{ r.status }}</span></td>
+{% if staff %}<td class="actions">
+{% if r.status == 'Pending' %}
+<form method="post" action="{{ url_for('decide_request', req_id=r.id, decision='approve') }}"><button class="btn small">Approve</button></form>
+<form method="post" action="{{ url_for('decide_request', req_id=r.id, decision='reject') }}"><button class="btn danger small">Reject</button></form>
+{% elif r.status == 'Approved' %}
+<form method="post" action="{{ url_for('issue_request', req_id=r.id) }}"><button class="btn small">Issue blood</button></form>
+{% endif %}
+</td>{% endif %}</tr>
+{% else %}<tr><td colspan="6">No requests yet.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

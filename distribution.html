@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Blood distribution</h1>
+<section class="card"><div class="table-wrap"><table>
+<thead><tr><th>Issue ID</th><th>Request ID</th><th>Group</th><th>Units</th><th>Date</th><th>Recipient</th></tr></thead>
+<tbody>{% for i in issues %}<tr><td>#{{ i.id }}</td><td>#{{ i.request_id }}</td><td>{{ i.blood_group }}</td><td>{{ i.units }}</td><td>{{ i.issue_date }}</td><td>{{ i.requester_name }}</td></tr>
+{% else %}<tr><td colspan="6">No blood has been issued yet.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

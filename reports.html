@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<section class="card"><h2>Summary</h2><div class="stats">
+<div class="stat">Donors<strong>{{ donors }}</strong></div>
+<div class="stat">Units donated<strong>{{ donated }}</strong></div>
+<div class="stat">Units in stock<strong>{{ stock }}</strong></div>
+<div class="stat">Pending<strong>{{ status_counts.get('Pending',0) }}</strong></div>
+<div class="stat">Approved<strong>{{ status_counts.get('Approved',0) }}</strong></div>
+<div class="stat">Issued<strong>{{ status_counts.get('Issued',0) }}</strong></div>
+<div class="stat">Rejected<strong>{{ status_counts.get('Rejected',0) }}</strong></div>
+</div><h2>Stock by group</h2><div class="table-wrap"><table><thead><tr><th>Blood group</th><th>Units</th></tr></thead><tbody>
+{% for i in inventory %}<tr><td>{{ i.blood_group }}</td><td>{{ i.units }}</td></tr>{% endfor %}
+</tbody></table></div><button class="btn no-print" onclick="window.print()">Print report</button></section>
+{% endblock %}
